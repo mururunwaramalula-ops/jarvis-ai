@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Jarvis</title>
+</head>
+
+<body style="background:black;color:cyan;text-align:center;font-family:Arial;">
+
+<h1>JARVIS</h1>
+
+<button onclick="start()">Start Listening</button>
+
+<p id="text"></p>
+
+<script>
+
+function speak(message){
+const speech = new SpeechSynthesisUtterance(message);
+speech.lang="en-US";
+window.speechSynthesis.speak(speech);
+}
+
+function start(){
+
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+const recognition = new SpeechRecognition();
+
+recognition.start();
+
+recognition.onresult = function(event){
+
+let command = event.results[0][0].transcript.toLowerCase();
+
+document.getElementById("text").innerHTML = command;
+
+if(command.includes("hello")){
+speak("Hello Rilwele, Jarvis online.");
+}
+
+else{
+window.open("https://www.google.com/search?q="+command);
+}
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
